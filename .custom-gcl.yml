@@ -1,6 +1,6 @@
 version: v1.64.8
 name: custom-golangci-lint
 plugins:
-  - module: mylinter
+  - module: github.com/khostya/mylinter
     path: .
-    import: mylinter/plugin
+    import: github.com/khostya/mylinter/plugin
