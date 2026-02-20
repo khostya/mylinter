@@ -1,0 +1,7 @@
+package casepkg
+
+import "log/slog"
+
+func check() {
+	slog.Info("starting server") // want "lowercase-start"
+}

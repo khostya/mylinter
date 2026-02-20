@@ -1,0 +1,6 @@
+version: v1.64.8
+name: custom-golangci-lint
+plugins:
+  - module: mylinter
+    path: .
+    import: mylinter/plugin

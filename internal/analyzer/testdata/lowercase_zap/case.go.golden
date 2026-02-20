@@ -1,0 +1,8 @@
+package casepkg
+
+import "go.uber.org/zap"
+
+func check() {
+	logger := zap.NewExample()
+	logger.Error("connection failed") // want "lowercase-start"
+}
