@@ -26,4 +26,4 @@ linters:
             - bearer
           secret_patterns:
             - '(?i)jwt\\s+[A-Za-z0-9._-]+'
-          allowed_symbols: []
+          allowed_symbols: [':', "="]

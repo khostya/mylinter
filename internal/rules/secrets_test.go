@@ -20,6 +20,8 @@ func TestSensitiveChecker(t *testing.T) {
 	}{
 		{name: "clean", message: "user authenticated", wantOK: true},
 		{name: "keyword", message: "token validated", wantOK: false},
+		{name: "keyword with colon", message: "token: abc123", wantOK: false},
+		{name: "keyword with equal", message: "token=abc123", wantOK: false},
 		{name: "regex", message: "API key rotated", wantOK: false},
 		{name: "contains", message: "tokenized", wantOK: true},
 	}

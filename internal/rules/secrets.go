@@ -57,7 +57,16 @@ func containsKeywordToken(message, keyword string) bool {
 
 	words := strings.Fields(message)
 	for _, word := range words {
+		if len(word) < len(keyword) {
+			continue
+		}
+
 		if word == keyword {
+			return true
+		}
+
+		if strings.HasPrefix(word, keyword) &&
+			(word[len(keyword)] == ':' || word[len(keyword)] == '=') {
 			return true
 		}
 	}
