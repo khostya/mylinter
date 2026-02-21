@@ -1,28 +1,29 @@
+version: "2"
+
 run:
   timeout: 3m
 
-linters-settings:
-  custom:
-    mylinter:
-      type: module
-      description: Log message quality checks for slog/zap.
-      settings:
-        enabled_rules:
-          - lowercase-start
-          - english-only
-          - no-special-symbols
-          - no-sensitive-data
-        secret_keywords:
-          - password
-          - token
-          - api_key
-          - authorization
-          - bearer
-        secret_patterns:
-          - '(?i)jwt\\s+[A-Za-z0-9._-]+'
-        allowed_symbols: []
-
 linters:
-  disable-all: true
+  default: none
   enable:
     - mylinter
+  settings:
+    custom:
+      mylinter:
+        type: module
+        description: Log message quality checks for slog/zap.
+        settings:
+          enabled_rules:
+            - lowercase-start
+            - english-only
+            - no-special-symbols
+            - no-sensitive-data
+          secret_keywords:
+            - password
+            - token
+            - api_key
+            - authorization
+            - bearer
+          secret_patterns:
+            - '(?i)jwt\\s+[A-Za-z0-9._-]+'
+          allowed_symbols: []
