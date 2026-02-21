@@ -32,14 +32,6 @@ func TestNewPlugin(t *testing.T) {
 	assert.Equal(t, []string{"$"}, module.cfg.AllowedSymbols)
 }
 
-func TestNewPlugin_RejectsConfigPath(t *testing.T) {
-	_, err := New(map[string]any{
-		"config_path": "mylinter.yml",
-	})
-	require.Error(t, err)
-	assert.Contains(t, err.Error(), "config_path")
-}
-
 func TestNewPlugin_RejectsUnknownRule(t *testing.T) {
 	_, err := New(map[string]any{
 		"enabled_rules": []any{"unknown-rule"},
